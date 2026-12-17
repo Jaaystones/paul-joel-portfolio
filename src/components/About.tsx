@@ -1,112 +1,53 @@
-import { useEffect, useRef, useState } from 'react';
-import profileImg from '../assets/profile.jpg'; // ✅ Use your image file name here
+import FadeUp from './ui/FadeUp';
+import Section from './ui/Section';
+import { scrollToSection } from '@/lib/scroll';
+import { SITE } from '@/lib/site';
 
-type Quality = {
-  title: string;
-  icon: string;
-};
+const STATS = [
+  { value: '5+', label: 'Years of experience' },
+  { value: '7', label: 'Engineering roles' },
+  { value: '800+', label: 'Tests on payments & KYC' },
+  { value: '8', label: 'Certifications' },
+];
 
-const About = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+const About = () => (
+  <Section id="about">
+    <FadeUp className="glass rounded-3xl p-6 sm:p-8">
+      <p className="eyebrow">About Me</p>
+      <h2 className="section-title">Backend engineer &amp; cloud builder.</h2>
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
-    );
+      <p className="mt-4 text-[15px] leading-[1.65] tracking-[-0.01em] text-ink/85 sm:mt-5 sm:text-[17px]">
+        I trained as a petroleum engineer and moved into software through ALX Africa. Since then
+        I&apos;ve designed REST APIs, payment and identity services, Kafka pipelines and AWS
+        infrastructure, and I care as much about tests, monitoring and cloud cost as about shipping
+        the feature.
+      </p>
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+      <dl className="mt-7 grid grid-cols-2 gap-4 border-y border-ink/[0.12] py-5 sm:grid-cols-4">
+        {STATS.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse">
+            <dt className="mt-1 text-xs font-medium leading-snug text-ink-soft sm:text-[13px]">{s.label}</dt>
+            <dd className="font-display text-3xl font-semibold tabular-nums tracking-[-0.03em] text-ink sm:text-4xl">
+              {s.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-    return () => observer.disconnect();
-  }, []);
-
-  const qualities: Quality[] = [
-    { title: 'Innovative Thinker', icon: '💡' },
-    { title: 'Problem Solver', icon: '🔧' },
-    { title: 'Team Player', icon: '🤝' },
-  ];
-
-  return (
-    <section id="about" ref={sectionRef} tabIndex={-1} className="relative py-20 bg-[linear-gradient(to_bottom,_rgba(2,6,23,0.92),_rgba(15,23,42,0.92))] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
-      <div className="max-w-6xl mx-auto px-4">
-        <div
-          className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-            }`}
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <a href={SITE.resumeUrl} download={SITE.resumeFileName} className="btn-ink px-5 py-3 text-[13px] sm:text-[14px]">
+          Download Resume <span aria-hidden>↓</span>
+        </a>
+        <button
+          type="button"
+          onClick={() => scrollToSection('experience')}
+          className="btn-ghost bg-surface px-5 py-3 text-[13px] sm:text-[14px]"
         >
-          <h2 className="text-4xl md:text-5xl font-black mb-4 bg-gradient-to-r from-sky-200 to-indigo-200 bg-clip-text text-transparent">
-            About Me
-          </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-sky-400 to-indigo-400 mx-auto rounded-full shadow-[0_0_18px_rgba(99,102,241,0.18)]"></div>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div
-            className={`transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
-              }`}
-          >
-            <div className="relative">
-              <div className="w-80 h-80 mx-auto rounded-3xl bg-gradient-to-br from-sky-500/12 via-indigo-500/10 to-violet-500/12 p-1 shadow-[0_20px_70px_-20px_rgba(99,102,241,0.18)]">
-                <div className="w-full h-full rounded-[1.4rem] bg-slate-950/70 flex items-center justify-center border border-white/10 backdrop-blur-sm">
-                  <img
-                    src={profileImg}
-                    alt="Profile"
-                    loading="lazy"
-                    decoding="async"
-                    className="rounded-full w-64 h-64 object-cover shadow-2xl ring-1 ring-white/10"
-                  />
-                </div>
-              </div>
-              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-sky-400 to-indigo-400 rounded-full blur-2xl opacity-20"></div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-violet-400 to-sky-400 rounded-full blur-2xl opacity-20"></div>
-            </div>
-          </div>
-
-          <div
-            className={`transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
-              }`}
-          >
-            <div className="rounded-3xl border border-white/10 bg-slate-950/50 p-6 shadow-[0_20px_70px_-30px_rgba(15,23,42,0.75)] backdrop-blur-xl">
-            <h3 className="text-2xl font-bold text-white mb-6">My Journey</h3>
-            <p className="text-slate-300 mb-6 leading-relaxed">
-              From petroleum engineering to tech innovation, my journey has been driven by curiosity and a passion for solving complex problems. As an ALX Software Engineering graduate (Cohort 9), I've transformed my analytical background into expertise in building scalable digital solutions.
-            </p>
-            <p className="text-slate-300 mb-8 leading-relaxed">
-              I specialize in backend engineering, cloud infrastructure, data analytics, and automation — bridging the gap between traditional engineering principles and cutting-edge technology.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-              {qualities.map((quality, index) => (
-                <div
-                  key={index}
-                  className="bg-white/5 p-4 rounded-2xl text-center border border-white/10 hover:border-sky-300/30 transition-colors duration-300 backdrop-blur-sm"
-                >
-                  <div className="text-2xl mb-2">{quality.icon}</div>
-                  <div className="text-sky-200 text-sm font-semibold">{quality.title}</div>
-                </div>
-              ))}
-            </div>
-
-            <a
-              href="/Joel%20Osagie%20Paul%20CV.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-gradient-to-r from-sky-400 to-indigo-400 text-slate-950 px-6 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 hover:shadow-[0_18px_50px_-18px_rgba(99,102,241,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-            >
-              Download Resume
-            </a>
-            </div>
-          </div>
-        </div>
+          View Experience
+        </button>
       </div>
-    </section>
-  );
-};
+    </FadeUp>
+  </Section>
+);
 
 export default About;

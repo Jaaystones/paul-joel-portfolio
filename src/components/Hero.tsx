@@ -1,121 +1,68 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { scrollToSection } from '@/lib/scroll';
+import { SITE } from '@/lib/site';
 
-const scrollTo = (id: string) =>
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
-// Stagger config — each child animates in 150 ms after the previous.
-const containerVariants = {
+const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
+  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } },
+const item = {
+  hidden: { opacity: 0, y: 18 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
 const Hero = () => {
-  const shouldReduce = useReducedMotion();
+  const reduce = useReducedMotion();
 
   return (
     <section
       id="home"
       tabIndex={-1}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+      className="flex min-h-[100dvh] items-start focus:outline-none lg:items-center"
     >
-      {/* Dot-grid background layer */}
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.18]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle, rgba(245,158,11,0.55) 1px, transparent 1px)',
-          backgroundSize: '36px 36px',
-        }}
-      />
-
-      {/* Radial vignette that fades the dots toward the edges */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(ellipse_80%_70%_at_50%_50%,transparent_40%,#020617_100%)]"
-      />
-
-      {/* Ambient light: warm gold top-left, cool teal bottom-right */}
-      <div
-        aria-hidden
-        className="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-amber-500/10 blur-[100px] motion-safe:animate-pulse"
-      />
-      <div
-        aria-hidden
-        className="absolute -bottom-24 -right-24 w-[400px] h-[400px] rounded-full bg-teal-500/8 blur-[100px] motion-safe:animate-pulse"
-        style={{ animationDelay: '1.2s' }}
-      />
-
-      {/* Main content */}
-      <motion.div
-        className="relative z-10 text-center max-w-5xl mx-auto px-6"
-        variants={shouldReduce ? undefined : containerVariants}
-        initial={shouldReduce ? 'visible' : 'hidden'}
-        animate="visible"
-      >
-        {/* Eyebrow label */}
-        <motion.p
-          variants={itemVariants}
-          className="font-mono text-xs tracking-[0.35em] uppercase text-amber-400/80 mb-8"
+      {/* Bottom padding on mobile keeps the text clear of the portrait below it */}
+      <div className="mx-auto w-full max-w-7xl px-5 pb-[46dvh] pt-28 sm:px-6 sm:pt-32 lg:px-12 lg:py-28">
+        <motion.div
+          className="max-w-xl lg:max-w-[33rem] xl:max-w-[36rem]"
+          variants={reduce ? undefined : container}
+          initial={reduce ? false : 'hidden'}
+          animate="visible"
         >
-          Full-Stack Engineer · Data Scientist · Cloud Architect
-        </motion.p>
-
-        {/* Headline — splits name for a two-tone effect */}
-        <motion.h1
-          variants={itemVariants}
-          className="text-[3.25rem] sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9] mb-8"
-        >
-          <span className="bg-gradient-to-br from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-            Paul{' '}
-          </span>
-          <span className="bg-gradient-to-br from-amber-400 via-amber-300 to-teal-400 bg-clip-text text-transparent">
-            Joel
-          </span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          variants={itemVariants}
-          className="text-base md:text-lg text-slate-400 max-w-xl mx-auto leading-relaxed mb-12"
-        >
-          I build scalable digital solutions that transform ideas into impact —
-          from data pipelines to polished product interfaces.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div variants={itemVariants} className="flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4 justify-center">
-          <button
-            onClick={() => scrollTo('projects')}
-            className="px-8 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm tracking-wide transition-all duration-300 motion-safe:hover:scale-105 hover:shadow-[0_0_32px_rgba(245,158,11,0.45)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+          <motion.p
+            variants={item}
+            className="mb-5 inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-soft sm:text-xs"
           >
-            View My Work
-          </button>
-          <button
-            onClick={() => scrollTo('about')}
-            className="px-8 py-3.5 rounded-full border border-slate-700 hover:border-amber-500/50 text-slate-300 hover:text-white font-semibold text-sm tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+            <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+            {SITE.location} · Remote worldwide
+          </motion.p>
+
+          <motion.h1
+            variants={item}
+            className="font-display text-[2.9rem] font-semibold leading-[0.95] tracking-[-0.035em] text-ink sm:text-6xl lg:text-[5rem]"
           >
-            About Me
-          </button>
+            Hi, I&apos;m <br />
+            {SITE.name}.
+          </motion.h1>
+
+          <motion.p
+            variants={item}
+            className="mt-5 max-w-lg text-[16px] leading-[1.62] tracking-[-0.01em] text-ink/90 sm:mt-6 sm:text-[19px]"
+          >
+            Senior software engineer building the backend systems, cloud infrastructure and
+            event-driven services that products quietly depend on.
+          </motion.p>
+
+          <motion.div variants={item} className="mt-7 flex flex-wrap items-center gap-3 sm:mt-9">
+            <button type="button" onClick={() => scrollToSection('projects')} className="btn-ink">
+              View Projects
+            </button>
+            <a href={SITE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+              Resume (PDF) <span aria-hidden>↗</span>
+            </a>
+          </motion.div>
         </motion.div>
-      </motion.div>
-
-      {/* Animated scroll cue */}
-      <motion.button
-        aria-label="Scroll down"
-        onClick={() => scrollTo('projects')}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-600 hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-full"
-        animate={shouldReduce ? {} : { y: [0, 6, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-      >
-        <ChevronDown className="w-6 h-6" />
-      </motion.button>
+      </div>
     </section>
   );
 };

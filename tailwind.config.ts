@@ -63,15 +63,30 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Brand palette — direct hex values for use as Tailwind utilities
-				brand: {
-					gold: '#F59E0B',
-					'gold-light': '#FCD34D',
-					'gold-dim': '#B45309',
-					teal: '#14B8A6',
-					'teal-light': '#5EEAD4',
-					'teal-dim': '#0F766E',
-				}
+				// Stone & ink palette. Values live in CSS variables (src/index.css)
+				// so light and dark themes swap them; channels keep `/opacity` working.
+				paper: {
+					DEFAULT: 'rgb(var(--paper) / <alpha-value>)',
+					light: 'rgb(var(--paper-light) / <alpha-value>)',
+					deep: 'rgb(var(--paper-deep) / <alpha-value>)',
+				},
+				ink: {
+					DEFAULT: 'rgb(var(--ink) / <alpha-value>)',
+					hover: 'rgb(var(--ink-hover) / <alpha-value>)',
+					soft: 'rgb(var(--ink-soft) / <alpha-value>)',
+					muted: 'rgb(var(--ink-muted) / <alpha-value>)',
+				},
+				// Text/icons placed on an ink-filled surface (buttons, active pills)
+				'on-ink': 'rgb(var(--on-ink) / <alpha-value>)',
+				// Raised surfaces: pills, ghost buttons, nav bar
+				surface: 'rgb(var(--surface) / <alpha-value>)',
+				// Single accent, pulled from the red in the portrait's shirt print
+				signal: '#D9432F',
+			},
+			fontFamily: {
+				display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+				sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

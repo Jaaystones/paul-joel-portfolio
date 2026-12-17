@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -v -E '^\\(public/.*\\\\.\\(png|jpg|svg|ico|webp|pdf\\)\\)$')",
+      "Bash(python3 -I -)",
+      "Bash(git rm *)",
+      "Bash(npx vite *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:5173/)",
+      "Bash(sw_vers)",
+      "Bash(swift --version)"
+    ]
+  }
+}

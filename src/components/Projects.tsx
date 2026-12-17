@@ -1,12 +1,13 @@
 import { lazy, Suspense, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Monitor } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import FadeUp from './ui/FadeUp';
+import Section from './ui/Section';
 
 const ProjectDetailDialog = lazy(() => import('./ProjectDetailDialog.tsx'));
 
-type Project = {
+export type Project = {
   title: string;
+  tagline: string;
   description: string;
   image: string;
   gallery?: string[];
@@ -17,18 +18,16 @@ type Project = {
 
 const normalizeUrl = (url?: string): string | undefined => {
   if (!url || url === 'undefined') return undefined;
-  return url.startsWith('http://') || url.startsWith('https://')
-    ? url
-    : `https://${url}`;
+  return url.startsWith('http://') || url.startsWith('https://') ? url : `https://${url}`;
 };
 
 const PROJECTS: Project[] = [
   {
     title: 'Sugar Queen Bead Business',
+    tagline: 'E-commerce landing page for a handcrafted bead brand',
     description:
       'E-commerce landing page for Sugar Queen, a handcrafted bead business. Focused on brand storytelling, product showcase, and conversion-optimised layout.',
-    image:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=800&fit=crop',
     gallery: [
       'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&h=800&fit=crop',
       'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&h=800&fit=crop',
@@ -40,11 +39,12 @@ const PROJECTS: Project[] = [
   },
   {
     title: 'E Africa Website',
+    tagline: 'Corporate site for a pan-African digital solutions firm',
     description:
       'Corporate website for E Africa Services — a pan-African digital solutions firm. Includes service listings, case studies, and a contact pipeline.',
-    image: 'e-africa copy.png',
+    image: '/e-africa copy.png',
     gallery: [
-      'e-africa copy.png',
+      '/e-africa copy.png',
       'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=800&fit=crop',
       'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=800&fit=crop',
     ],
@@ -54,10 +54,10 @@ const PROJECTS: Project[] = [
   },
   {
     title: 'Spotter Logistics',
+    tagline: 'Truck logistics platform with real-time load tracking',
     description:
       'Full-stack truck logistics management platform. Drivers, dispatchers, and admins each get tailored dashboards with real-time load tracking.',
-    image:
-      'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&h=800&fit=crop',
     gallery: [
       'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&h=800&fit=crop',
       'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1200&h=800&fit=crop',
@@ -68,25 +68,26 @@ const PROJECTS: Project[] = [
   },
   {
     title: 'Iriju Alufaa',
+    tagline: 'AI assistant for sermon preparation and graphics',
     description:
       'AI-powered pastor assistant that renders Bible passages with rich contextual captions and automatically formats sermon graphics for social media.',
-    image: 'iriju.png',
+    image: '/iriju.png',
     gallery: [
-      'iriju.png',
+      '/iriju.png',
       'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=800&fit=crop',
       'https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=1200&h=800&fit=crop',
     ],
     tech: ['FastAPI', 'React', 'Python', 'PostgreSQL'],
-    // Private repo — linking to org profile instead
+    // Private repo — linking to profile instead
     github: 'https://github.com/Jaaystones',
     demo: 'https://www.irijuai.com/',
   },
   {
     title: 'GosPool App',
+    tagline: 'Carpooling for church communities',
     description:
       'Ride-sharing platform built specifically for church communities. Members can post, join, and manage carpools to services and events.',
-    image:
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=800&fit=crop',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=800&fit=crop',
     gallery: [
       'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=800&fit=crop',
       'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&h=800&fit=crop',
@@ -97,6 +98,7 @@ const PROJECTS: Project[] = [
   },
   {
     title: 'Eventnoire Event Platform',
+    tagline: 'AI-assisted event discovery for the Black community',
     description:
       'AI-assisted event scheduling and discovery platform for the Black community. Features intelligent venue matching and automated social promotion.',
     image: '/event-noire.png',
@@ -106,216 +108,170 @@ const PROJECTS: Project[] = [
       'https://images.unsplash.com/photo-1515169067868-5387ec356754?w=1200&h=800&fit=crop',
     ],
     tech: ['TypeScript', 'Redis', 'PostgreSQL', 'Docker'],
-    // Repo is private — linking to GitHub profile
+    // Private repo — linking to profile instead
     github: 'https://github.com/Jaaystones',
     demo: 'https://www.eventnoire.com',
   },
 ];
 
-// Placeholder shown when a project image fails to load or is unavailable
-const MockupPlaceholder = () => (
-  <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-amber-500/15 via-slate-800 to-teal-500/15">
-    <Monitor className="w-16 h-16 text-amber-500/30" />
-  </div>
-);
-
-type ProjectRowProps = {
-  project: Project;
-  index: number;
-  onOpen: (p: Project) => void;
-  shouldReduce: boolean;
+const fallbackToPlaceholder = (e: React.SyntheticEvent<HTMLImageElement>) => {
+  const img = e.currentTarget;
+  if (!img.dataset.fallback) {
+    img.dataset.fallback = 'true';
+    img.src = '/placeholder.svg';
+  }
 };
 
-const ProjectRow = ({ project, index, onOpen, shouldReduce }: ProjectRowProps) => {
-  const [imgError, setImgError] = useState(false);
-  const isReversed = index % 2 === 1;
+type RowProps = {
+  project: Project;
+  index: number;
+  open: boolean;
+  onToggle: () => void;
+  onOpenCaseStudy: () => void;
+  reduce: boolean;
+};
+
+const ProjectRow = ({ project, index, open, onToggle, onOpenCaseStudy, reduce }: RowProps) => {
   const demoUrl = normalizeUrl(project.demo);
   const codeUrl = normalizeUrl(project.github);
+  const panelId = `project-panel-${index}`;
 
   return (
-    <FadeUp delay={0.05}>
-      <div
-        className={`group flex flex-col gap-6 lg:gap-16 lg:items-center ${
-          isReversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
-        }`}
+    <li className="py-4">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={panelId}
+        className="group flex w-full cursor-pointer items-center justify-between gap-3.5 text-left"
       >
-        {/* ── Mockup ── */}
-        <motion.div
-          className="w-full lg:w-[52%] shrink-0 cursor-pointer max-w-xl mx-auto lg:max-w-none lg:mx-0"
-          whileHover={shouldReduce ? {} : { scale: 1.02 }}
-          transition={{ duration: 0.35, ease: 'easeOut' }}
-          onClick={() => onOpen(project)}
-          role="button"
-          tabIndex={0}
-          aria-label={`Open ${project.title} case study`}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onOpen(project);
-            }
-          }}
-        >
-          <div className="relative aspect-[4/3] sm:aspect-video overflow-hidden rounded-xl sm:rounded-2xl border border-white/5 shadow-[0_24px_60px_-16px_rgba(0,0,0,0.6)] group-hover:border-amber-500/20 transition-colors duration-300">
-            {imgError ? (
-              <MockupPlaceholder />
-            ) : (
-              <img
-                src={project.image}
-                alt={`${project.title} mockup`}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                loading="lazy"
-                decoding="async"
-                onError={() => setImgError(true)}
-              />
-            )}
-            {/* Subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent" />
-            {/* "Click to expand" hint on hover */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <span className="px-4 py-2 rounded-full bg-slate-950/80 border border-amber-500/30 text-amber-300 text-xs font-medium tracking-wide backdrop-blur">
-                View case study
+        <span className="flex min-w-0 items-center gap-3.5">
+          <img
+            src={project.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            onError={fallbackToPlaceholder}
+            className="h-12 w-20 shrink-0 rounded-lg border border-ink/10 bg-paper-deep object-cover"
+          />
+          <span className="min-w-0">
+            <span className="flex items-baseline gap-2">
+              <span className="font-mono text-[11px] font-medium tabular-nums text-ink-muted">
+                {String(index + 1).padStart(2, '0')}
               </span>
-            </div>
-          </div>
-        </motion.div>
-
-        {/* ── Content ── */}
-        <div className="flex flex-col gap-5 lg:w-[48%]">
-          {/* Index number */}
-          <span className="font-mono text-xs text-amber-500/50 tracking-[0.2em]">
-            {String(index + 1).padStart(2, '0')}
+              <span className="truncate font-display text-lg font-semibold tracking-[-0.02em] text-ink transition-transform duration-200 group-hover:translate-x-0.5 sm:text-[1.3rem]">
+                {project.title}
+              </span>
+            </span>
+            <span className="mt-0.5 block truncate text-[13px] tracking-[-0.01em] text-ink-soft sm:text-[14px]">
+              {project.tagline}
+            </span>
           </span>
+        </span>
+        <span
+          aria-hidden
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink/15 text-sm font-medium transition-colors group-hover:bg-ink group-hover:text-on-ink"
+        >
+          {open ? '−' : '+'}
+        </span>
+      </button>
 
-          {/* Title */}
-          <h3 className="text-3xl md:text-4xl font-black text-white leading-tight group-hover:text-amber-300 transition-colors duration-300">
-            {project.title}
-          </h3>
-
-          {/* Description */}
-          <p className="text-slate-400 leading-relaxed text-[0.95rem]">
-            {project.description}
-          </p>
-
-          {/* Tech stack */}
-          <div className="flex flex-wrap gap-2">
-            {project.tech.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-[11px] text-teal-400 border border-teal-500/20 bg-teal-500/5 px-3 py-1 rounded-full tracking-wide"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          {/* Links */}
-          <div className="flex items-center gap-6 pt-1">
-            <button
-              onClick={() => onOpen(project)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-amber-400 hover:text-amber-300 underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400 rounded"
-            >
-              Case Study <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
-
-            {demoUrl && (
-              <a
-                href={demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-400 hover:text-teal-300 underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-teal-400 rounded"
-              >
-                Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
-
-            {codeUrl && (
-              <a
-                href={codeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-slate-400 rounded"
-              >
-                Code
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-    </FadeUp>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={panelId}
+            key="panel"
+            initial={reduce ? false : { height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden"
+          >
+            <div className="space-y-3.5 pt-4 text-[14px] leading-[1.65] text-ink/90 sm:text-[15px]">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-ink/10 bg-paper-deep">
+                <img
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  loading="lazy"
+                  decoding="async"
+                  onError={fallbackToPlaceholder}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <p>{project.description}</p>
+              <ul className="flex flex-wrap gap-1.5">
+                {project.tech.map((t) => (
+                  <li key={t} className="tag">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                {demoUrl && (
+                  <a href={demoUrl} target="_blank" rel="noopener noreferrer" className="btn-ink px-4 py-2 text-[13px]">
+                    Live Site <span aria-hidden>↗</span>
+                  </a>
+                )}
+                {codeUrl && (
+                  <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost bg-surface px-4 py-2 text-[13px]">
+                    Code <span aria-hidden>↗</span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={onOpenCaseStudy}
+                  className="cursor-pointer px-2 py-2 text-[13px] font-medium text-ink-soft underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                >
+                  Case study
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </li>
   );
 };
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const shouldReduce = useReducedMotion() ?? false;
-
-  const openProject = (project: Project) => {
-    setSelectedProject(project);
-    setDialogOpen(true);
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [caseStudy, setCaseStudy] = useState<Project | null>(null);
+  const reduce = useReducedMotion() ?? false;
 
   return (
-    <section
-      id="projects"
-      tabIndex={-1}
-      className="relative py-28 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900"
-    >
-      {/* Section background tint */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgba(245,158,11,0.04),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(20,184,166,0.04),transparent_50%)]"
-      />
+    <Section id="projects">
+      <FadeUp>
+        <p className="eyebrow">Selected Work</p>
+        <h2 className="section-title mb-6">Things I&apos;ve built.</h2>
+      </FadeUp>
 
-      <div className="mx-auto max-w-6xl px-6">
-        {/* Section header */}
-        <FadeUp>
-          <div className="mb-16 lg:mb-24 max-w-2xl">
-            <p className="font-mono text-xs text-amber-400/70 tracking-[0.3em] uppercase mb-4">
-              Selected Work — {String(PROJECTS.length).padStart(2, '0')} projects
-            </p>
-            <h2 className="text-5xl md:text-6xl font-black text-white tracking-tight mb-6">
-              Things I've{' '}
-              <span className="bg-gradient-to-r from-amber-400 to-teal-400 bg-clip-text text-transparent">
-                built.
-              </span>
-            </h2>
-            <p className="text-slate-400 text-base leading-relaxed">
-              A focused collection of production work — each project shaped for
-              real users, real constraints, and a high bar for quality.
-            </p>
-          </div>
-        </FadeUp>
-
-        {/* Alternating project rows */}
-        <div className="space-y-20 lg:space-y-28">
+      <FadeUp delay={0.05} className="glass rounded-2xl px-4 sm:px-5">
+        <ul className="divide-y divide-ink/10">
           {PROJECTS.map((project, index) => (
             <ProjectRow
               key={project.title}
               project={project}
               index={index}
-              onOpen={openProject}
-              shouldReduce={shouldReduce}
+              open={openIndex === index}
+              onToggle={() => setOpenIndex((cur) => (cur === index ? null : index))}
+              onOpenCaseStudy={() => setCaseStudy(project)}
+              reduce={reduce}
             />
           ))}
-        </div>
-      </div>
+        </ul>
+      </FadeUp>
 
-      {/* Case study dialog — lazy loaded */}
-      {dialogOpen && selectedProject && (
+      {caseStudy && (
         <Suspense fallback={null}>
           <ProjectDetailDialog
-            project={selectedProject}
-            open={dialogOpen}
-            shouldReduceMotion={shouldReduce}
-            onOpenChange={(open) => {
-              setDialogOpen(open);
-              if (!open) setSelectedProject(null);
-            }}
+            project={caseStudy}
+            open
+            shouldReduceMotion={reduce}
+            onOpenChange={(open) => !open && setCaseStudy(null)}
           />
         </Suspense>
       )}
-    </section>
+    </Section>
   );
 };
 

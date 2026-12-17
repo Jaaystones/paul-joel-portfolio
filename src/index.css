@@ -2,95 +2,93 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design system — Amber/Gold (#F59E0B) primary, Teal (#14B8A6) secondary, slate dark backgrounds */
+/*
+ * Design system — warm stone paper (#E3E4DF) with near-black ink (#141612),
+ * frosted-glass panels, and one accent (#D9432F) used sparingly.
+ * Display: Bricolage Grotesque · Body: Inter · Index/meta: JetBrains Mono
+ */
 
 @layer base {
   :root {
-    /* Light mode: warm off-white base */
-    --background: 40 30% 98%;
-    --foreground: 222 47% 8%;
+    --background: 72 6% 88%;
+    --foreground: 90 10% 8%;
 
-    --card: 40 20% 99%;
-    --card-foreground: 222 47% 8%;
+    --card: 60 10% 96%;
+    --card-foreground: 90 10% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 8%;
+    --popover-foreground: 90 10% 8%;
 
-    /* Primary — Amber/Gold #F59E0B ≈ hsl(38 92% 50%) */
-    --primary: 38 92% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 90 10% 8%;
+    --primary-foreground: 60 14% 95%;
 
-    /* Secondary — soft teal tint for light mode */
-    --secondary: 174 30% 92%;
-    --secondary-foreground: 174 55% 22%;
+    --secondary: 72 6% 82%;
+    --secondary-foreground: 90 10% 8%;
 
-    --muted: 40 20% 94%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 72 6% 84%;
+    --muted-foreground: 86 8% 20%;
 
-    /* Accent — light amber wash */
-    --accent: 38 100% 94%;
-    --accent-foreground: 38 80% 28%;
+    --accent: 72 6% 82%;
+    --accent-foreground: 90 10% 8%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 7 69% 52%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 20% 88%;
-    --input: 214 20% 88%;
-    --ring: 38 92% 50%;
+    --border: 90 10% 8% / 0.12;
+    --input: 90 10% 8% / 0.15;
+    --ring: 90 10% 8%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --sidebar-background: 40 20% 97%;
-    --sidebar-foreground: 240 5% 26%;
-    --sidebar-primary: 38 92% 50%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 38 60% 94%;
-    --sidebar-accent-foreground: 38 80% 28%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 38 92% 50%;
+    /* Portfolio palette (RGB channels) — light */
+    --paper: 227 228 223;
+    --paper-light: 236 237 233;
+    --paper-deep: 214 215 208;
+    --ink: 20 22 18;
+    --ink-hover: 42 45 38;
+    --ink-soft: 47 51 43;
+    --ink-muted: 57 60 52;
+    --on-ink: 255 255 255;
+    --surface: 255 255 255;
+    --stage-top: #e3e4df;
+    --stage-mid: #e9eae6;
+    --stage-bottom: #e0e1db;
+    color-scheme: light;
   }
 
   .dark {
-    /* Dark mode: deep slate base */
-    --background: 222 47% 4%;
-    --foreground: 210 40% 96%;
+    --background: 90 8% 7%;
+    --foreground: 75 10% 92%;
+    --card: 90 7% 10%;
+    --card-foreground: 75 10% 92%;
+    --popover: 90 7% 10%;
+    --popover-foreground: 75 10% 92%;
+    --primary: 75 10% 92%;
+    --primary-foreground: 90 8% 7%;
+    --secondary: 90 6% 15%;
+    --secondary-foreground: 75 10% 92%;
+    --muted: 90 6% 15%;
+    --muted-foreground: 75 6% 70%;
+    --accent: 90 6% 15%;
+    --accent-foreground: 75 10% 92%;
+    --border: 75 10% 92% / 0.12;
+    --input: 75 10% 92% / 0.15;
+    --ring: 75 10% 92%;
 
-    --card: 222 47% 6%;
-    --card-foreground: 210 40% 96%;
-
-    --popover: 222 47% 5%;
-    --popover-foreground: 210 40% 96%;
-
-    /* Primary — Amber/Gold stays vivid in dark mode */
-    --primary: 38 92% 50%;
-    --primary-foreground: 222 47% 5%;
-
-    /* Secondary — dark teal surface */
-    --secondary: 174 35% 14%;
-    --secondary-foreground: 174 72% 75%;
-
-    --muted: 217 33% 14%;
-    --muted-foreground: 215 20% 60%;
-
-    /* Accent — dark amber surface */
-    --accent: 38 60% 14%;
-    --accent-foreground: 38 92% 70%;
-
-    --destructive: 0 63% 38%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 33% 14%;
-    --input: 217 33% 14%;
-    --ring: 38 92% 50%;
-
-    --sidebar-background: 240 6% 8%;
-    --sidebar-foreground: 240 5% 94%;
-    --sidebar-primary: 38 92% 50%;
-    --sidebar-primary-foreground: 222 47% 5%;
-    --sidebar-accent: 38 50% 14%;
-    --sidebar-accent-foreground: 38 92% 70%;
-    --sidebar-border: 240 4% 14%;
-    --sidebar-ring: 38 92% 50%;
+    /* Portfolio palette — dark: the same stone hue, inverted */
+    --paper: 18 20 17;
+    --paper-light: 26 28 24;
+    --paper-deep: 35 38 32;
+    --ink: 236 237 231;
+    --ink-hover: 214 216 208;
+    --ink-soft: 185 188 178;
+    --ink-muted: 163 166 155;
+    --on-ink: 18 20 17;
+    --surface: 34 37 31;
+    --stage-top: #121411;
+    --stage-mid: #161814;
+    --stage-bottom: #10120f;
+    color-scheme: dark;
   }
 }
 
@@ -99,62 +97,151 @@
     @apply border-border;
   }
 
+  /* No CSS smooth scrolling: in-page jumps use scrollToSection() (lib/scroll.ts),
+     which is faster than the browser's built-in smooth scroll. */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  html,
   body {
-    @apply bg-slate-950 text-slate-100;
-    /* Warm amber from top-left, cool teal from bottom-right — very subtle */
-    background:
-      radial-gradient(ellipse at top left, rgba(245, 158, 11, 0.07), transparent 50%),
-      radial-gradient(ellipse at bottom right, rgba(20, 184, 166, 0.06), transparent 50%),
-      #020617;
-    background-attachment: fixed;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    @apply bg-paper text-ink font-sans;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgb(var(--ink));
+    color: rgb(var(--on-ink));
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgb(var(--ink));
+    outline-offset: 3px;
   }
 }
 
-/* Custom scrollbar */
+@layer components {
+  /* Frosted panel that sits over the fixed portrait stage */
+  .glass {
+    @apply border border-white/55 bg-gradient-to-br from-white/45 via-white/25 to-white/15 backdrop-blur-md;
+    box-shadow:
+      0 16px 40px rgba(20, 22, 18, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .dark .glass {
+    @apply border-white/[0.09] from-white/[0.08] via-white/[0.04] to-white/[0.02];
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .stage-bg {
+    background: linear-gradient(180deg, var(--stage-top) 0%, var(--stage-mid) 50%, var(--stage-bottom) 100%);
+  }
+
+  /* Small uppercase label with a leading rule */
+  .eyebrow {
+    @apply mb-3.5 inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-ink sm:text-[13px];
+  }
+
+  .eyebrow::before {
+    content: '';
+    @apply h-[2px] w-6 bg-ink;
+  }
+
+  .section-title {
+    @apply font-display text-[2.1rem] font-semibold leading-[1.03] tracking-[-0.03em] text-ink sm:text-[2.75rem] lg:text-[3.05rem];
+  }
+
+  .btn-ink {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-ink px-6 py-3.5 text-[14px] font-medium tracking-[-0.01em] text-on-ink shadow-sm transition-[background-color,transform] duration-200 hover:bg-ink-hover active:scale-[0.98] motion-safe:hover:scale-[1.02];
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-ink/15 bg-surface/80 px-6 py-3.5 text-[14px] font-medium tracking-[-0.01em] text-ink shadow-sm backdrop-blur-sm transition-colors duration-200 hover:bg-surface;
+  }
+
+  .pill {
+    @apply inline-flex items-center rounded-full border border-ink/15 bg-surface px-3.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] text-ink sm:text-[14px];
+    box-shadow: 0 1px 2px rgba(20, 22, 18, 0.04);
+  }
+
+  .tag {
+    @apply rounded-full bg-ink/[0.07] px-3 py-1 text-[12px] font-medium tracking-[-0.01em] text-ink;
+  }
+
+  /* Dark theme cut-out has no background, so it only needs a soft base fade. */
+  .portrait-mask-cutout {
+    -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 12%, #000 100%);
+    mask-image: linear-gradient(to top, transparent 0%, #000 12%, #000 100%);
+  }
+
+  /*
+   * Portrait fade: from the top on small screens (photo sits at the bottom),
+   * from the left on large screens (photo sits on the right).
+   */
+  .portrait-mask {
+    -webkit-mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%),
+      linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%),
+      linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  @media (min-width: 1024px) {
+    /* Left fade intersected with a light bottom fade, so the dark chair in
+       the photo's lower-left corner doesn't leave a hard edge. */
+    .portrait-mask {
+      -webkit-mask-image:
+        linear-gradient(to right, transparent 0%, #000 32%, #000 100%),
+        linear-gradient(to top, transparent 0%, #000 10%, #000 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent 0%, #000 32%, #000 100%),
+        linear-gradient(to top, transparent 0%, #000 10%, #000 100%);
+      mask-composite: intersect;
+    }
+  }
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: rgb(var(--paper));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #F59E0B;
-  border-radius: 3px;
-  opacity: 0.6;
+  background: rgb(var(--ink-soft));
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FCD34D;
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+  background: rgb(var(--ink));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/* Selection color */
-::selection {
-  background: rgba(245, 158, 11, 0.35);
-  color: #fff;
-}
-
-/* Focus ring */
-*:focus-visible {
-  outline: 2px solid #F59E0B;
-  outline-offset: 2px;
 }

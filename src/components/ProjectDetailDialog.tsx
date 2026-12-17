@@ -44,7 +44,7 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
         >
-          <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" />
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-black/45 backdrop-blur-sm" />
         </motion.div>
 
         {/*
@@ -63,18 +63,15 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.97 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-slate-950/98 p-4 sm:p-6 shadow-[0_32px_80px_-16px_rgba(0,0,0,0.8)] backdrop-blur-xl my-auto"
+            className="relative w-full max-w-4xl overflow-hidden rounded-2xl sm:rounded-3xl border border-ink/10 bg-paper-light p-4 sm:p-6 shadow-[0_32px_80px_-16px_rgba(20,22,18,0.35)] my-auto"
           >
-            {/* Accent bar — updated to amber/teal palette */}
-            <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-amber-400 via-amber-300 to-teal-400" />
-
             {/* Header row */}
             <div className="flex items-start justify-between gap-4 pt-2">
               <div className="min-w-0">
-                <Dialog.Title className="text-xl font-black tracking-tight text-white sm:text-2xl md:text-3xl truncate">
+                <Dialog.Title className="font-display text-xl font-semibold tracking-[-0.03em] text-ink sm:text-2xl md:text-3xl truncate">
                   {project.title}
                 </Dialog.Title>
-                <Dialog.Description className="mt-1.5 text-sm leading-6 text-slate-400 sm:text-base sm:leading-7 line-clamp-2 sm:line-clamp-none">
+                <Dialog.Description className="mt-1.5 text-sm leading-6 text-ink-soft sm:text-base sm:leading-7 line-clamp-2 sm:line-clamp-none">
                   {project.description}
                 </Dialog.Description>
               </div>
@@ -83,7 +80,7 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
                   variant="ghost"
                   size="icon"
                   aria-label="Close project details"
-                  className="shrink-0 rounded-full border border-white/10 bg-white/5 text-slate-300 hover:bg-white/10 hover:text-white"
+                  className="shrink-0 rounded-full border border-ink/15 bg-surface text-ink hover:bg-ink hover:text-on-ink"
                 >
                   <X className="w-4 h-4" />
                 </Button>
@@ -94,7 +91,7 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
             <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-[1.2fr_0.8fr]">
 
               {/* Carousel */}
-              <div className="relative rounded-xl bg-slate-800/60 p-2 sm:p-3">
+              <div className="relative rounded-xl bg-paper-deep p-2 sm:p-3">
                 <Carousel className="w-full">
                   <CarouselContent>
                     {(project.gallery?.length ? project.gallery : [project.image]).map((slide, slideIndex) => (
@@ -114,15 +111,15 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
                               }
                             }}
                           />
-                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
                         </div>
                       </CarouselItem>
                     ))}
                   </CarouselContent>
                   {(project.gallery?.length ?? 0) > 1 && (
                     <>
-                      <CarouselPrevious className="-left-1 border-white/10 bg-slate-950/80 text-white shadow-lg hover:bg-slate-800" />
-                      <CarouselNext className="-right-1 border-white/10 bg-slate-950/80 text-white shadow-lg hover:bg-slate-800" />
+                      <CarouselPrevious className="-left-1 border-ink/10 bg-surface text-ink shadow-md hover:bg-ink hover:text-on-ink" />
+                      <CarouselNext className="-right-1 border-ink/10 bg-surface text-ink shadow-md hover:bg-ink hover:text-on-ink" />
                     </>
                   )}
                 </Carousel>
@@ -131,7 +128,7 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
                   {project.tech.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-slate-950/80 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-200 backdrop-blur"
+                      className="rounded-full bg-surface/90 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink backdrop-blur"
                     >
                       {tech}
                     </span>
@@ -142,14 +139,14 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
               {/* Sidebar — stack below carousel on mobile */}
               <div className="flex flex-col gap-5">
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
                     Tech Stack
                   </h3>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-full border border-teal-500/20 bg-teal-500/5 px-3 py-1 text-xs font-mono text-teal-300"
+                        className="tag"
                       >
                         {tech}
                       </span>
@@ -163,7 +160,7 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
                       href={normalizeExternalUrl(project.github)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
+                      className="btn-ghost bg-surface px-4 py-2 text-[13px]"
                     >
                       <GithubIcon className="h-3.5 w-3.5" />
                       Code
@@ -174,7 +171,7 @@ const ProjectDetailDialog = ({ project, open, shouldReduceMotion, onOpenChange }
                       href={normalizeExternalUrl(project.demo)}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-amber-500 hover:bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition-all hover:shadow-amber-500/30 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
+                      className="btn-ink px-4 py-2 text-[13px]"
                     >
                       Live Demo
                       <ArrowUpRight className="h-3.5 w-3.5" />

@@ -1,36 +1,37 @@
-
-import { Suspense, lazy } from 'react';
 import Navigation from '@/components/Navigation';
-import Footer from '@/components/Footer';
+import PortraitStage from '@/components/PortraitStage';
 import Hero from '@/components/Hero';
+import About from '@/components/About';
+import Experience from '@/components/Experience';
+import Skills from '@/components/Skills';
+import Projects from '@/components/Projects';
+import Contact from '@/components/Contact';
 
-const About = lazy(() => import('@/components/About'));
-const Skills = lazy(() => import('@/components/Skills'));
-const Projects = lazy(() => import('@/components/Projects'));
-const Contact = lazy(() => import('@/components/Contact'));
-
-const Index = () => {
-  return (
-    <div className="relative min-h-screen overflow-hidden bg-[#050816] text-slate-100 transition-colors duration-300">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[60] focus:bg-white dark:focus:bg-slate-900 focus:text-slate-900 dark:focus:text-white focus:px-4 focus:py-2 focus:rounded-md focus:ring-2 focus:ring-cyan-500"
-      >
-        Skip to main content
-      </a>
-      <Navigation />
-      <main id="main-content" tabIndex={-1} className="focus:outline-none">
-        <Hero />
-        <Suspense fallback={<div className="py-24 text-center text-slate-600 dark:text-slate-400">Loading content...</div>}>
-          <About />
-          <Skills />
-          <Projects />
-          <Contact />
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
-  );
-};
+/**
+ * Layout: the portrait stage is sticky and fills the viewport; <main> is
+ * pulled up over it by one viewport height so every section scrolls across
+ * the same fixed photo. No ancestor may set `overflow: hidden`, or the
+ * sticky stage stops working.
+ */
+const Index = () => (
+  <div className="relative bg-paper text-ink">
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-on-ink"
+    >
+      Skip to main content
+    </a>
+    <Navigation />
+    <PortraitStage />
+    <main id="main-content" tabIndex={-1} className="relative z-10 -mt-[100dvh] focus:outline-none">
+      <Hero />
+      <About />
+      <Experience />
+      <Skills />
+      <Projects />
+      <Contact />
+    </main>
+  </div>
+);
 
 export default Index;
